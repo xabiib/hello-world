@@ -1,0 +1,100 @@
+What are best practices for AGENTS.md
+Can I version control these instruction files?
+How do I handle conflicting rules between tools?
+
+please save a markdown file to the above result.
+
+These tools are collectively known as AI coding agents (or AI coding assistants / agentic coding tools).
+They are autonomous or semi-autonomous software that can read your codebase, write/edit code, run commands, and handle multi-file tasks. ⁠ The major examples include:
+
+Claude Code (Anthropic)
+GitHub Copilot (GitHub/Microsoft)
+OpenAI Codex (OpenAI)
+Cursor (AI-first code editor) ⁠
+Kiro (AWS)
+Google Antigravity / Gemini CLI (Google) ⁠
+xAI Grok Build (xAI) ⁠
+OpenCode (open-source)
+
+An AI coding agent is a task loop: it receives a goal, gathers repo-wide context, plans a sequence of steps, edits multiple files, runs commands (builds, tests, linters), observes the output, and revises its approach — then hands you a diff or PR to review.
+
+| | Traditional IDE Extension | AI Coding Agent |
+|---|---|---|
+| **Trigger** | Your keystrokes, in real time | A natural-language task description |
+| **Scope** | Next line, function, or single file | Multi-file, multi-step, whole features |
+| **Interaction** | You accept/reject every suggestion | You brief the task, then review the result |
+| **Self-correction** | None — doesn't test its own output | Runs tests, reads errors, iterates |
+| **Duration** | ~100–180 ms per suggestion | Minutes to hours per task |
+| **Tool use** | Usually none (just text prediction) | Reads files, runs shell commands, executes builds/tests, opens PRs |
+
+| Term | Part of speech | What it names | Example |
+|---|---|---|---|
+| **Agent** | Noun | The *system itself* — a bounded unit with a goal, tools, and a loop | "Claude Code is an **AI agent**" |
+| **Agentic** | Adjective | The *property* of acting autonomously across multiple steps | "Claude Code uses an **agentic** approach" / "**Agentic** coding" |
+
+So in practice:
+
+The tools (Claude Code, Codex, Copilot agent mode, Kiro…) are AI agents — you can point at one, name it, give it permissions, and switch it off. ⁠
+The approach/behavior they exhibit is called agentic — it describes how much of the control flow the model owns at runtime (planning its own steps, choosing tools, reacting to failures) versus following a path you wrote in advance. ⁠
+A useful mental model from Anthropic's "Building effective agents" guide: workflows (predefined code paths) are not agents, but they can still be agentic in a weaker sense. ⁠ Agents (the model dynamically directs its own process) are the fully agentic end of the spectrum. ⁠
+
+In short: every AI coding agent is agentic, but "agentic" can also describe systems that aren't quite a full agent (e.g., a model with one tool call in a fixed pipeline).
+
+improving more your AI coding output.
+most AI assistance tools standarize AGENDS.md file 
+AGENTS.md 
+- Do and Don't
+- Commands to run instead of full build.
+  Run a build and fix everything until the build passes
+- Project structure -- agent know where to go automatically NOT reinvestigate everytime.
+- Agents explore a lot of files but you can point to files
+- Good and bad patterns. AI is good examples 
+    -  avoid class based components 
+
+claude
+  /init generate .md file -- refine 
+
+I'm in favor of having multiple .md files like that in dedicated folders like /specs /tasks /docs /suggestions
+suggestions being .md files that llms can create
+
+oday we're going to talk about agents MD which is an open format for guiding your agents your coding agents regardless of the tool that you're using. So it's vendor agnostic. You can use it with cursor with clot code with windsurf with client whatever you're using this will work in order to guide your agents.
+
+yu don't have to pass some context over and over again.
+
+https://agents.md/
+https://gist.github.com/0xfauzi/7c8f65572930a21efa62623557d83f6e
+
+Agent can read SKIll file when it need specific tasks.
+
+Skills are documemntation inject yur AI when tries to do specific things i your application
+
+https://www.skills.sh/
+https://agentskills.io/home
+
+Agent can invoke skill on its own when task match its discription, or invoke by ts name by / --same skils are vendor shipped or our own custom skills.
+
+commands and prompts ONLY invoked by us. With SKILLS its description are given the model context and if AI decided its required THEN skills.md is loaded.
+----
+because some of these files are configurations and they are not instructions at all.
+Instructions vs Config
+o online, we see a lot of posts like these that say uh here is your full AI stack. These are the different layers of files you need and once you have this,
+
+Intruction to AL.
+People often mix them up. On one side, we have the instruction files. These are natural language text, nothing but our
+1:331 minute, 33 secondsprompts. The model reads these as a guidance and they become a part of what AI sees. The cloud MD, agents.m MD,
+1:411 minute, 41 secondsskills, rules, all these are instruction files.
+
+On the other side, we have configuration files and these are files that do not talk to the model at all.
+1:511 minute, 51 secondsthe tools read them and applies them directly in our IDE. So things like settings.json, MCP.json, plug-in.json,
+
+Agentic AI foundation was launched under the Linux Foundation by platinum members like AWS, Anthropic, Google, Microsoft,
+5:155 minutes, 15 secondsuh, OpenAI, etc. and they all become vendorneutral standards and agents.md became the one standard file. At the same time, anthropic open-source skills.
+5:265 minutes, 26 secondsSo, the skill.md format which solved a completely different problem became an open standard and within days codeex,
+5:335 minutes, 33 secondsGemini CLI, copilot, cursor, everybody adopted it. So now while these instructions are getting standardized,
+
+Always load vs On DEmand load
+1) Memory - ALways included or aware project level instruction. Claude.md, agents.md , copilot-instructions.md
+2) Condition based for specific files.  .cluade/rules, .github/instructions, .kiro/steering/ -- mostly guiderails --test rules
+3) Specialized Tasks Run scripts invoke tools, follow templates. . .claude/skills/, .github/skills, agent/skills -- used when called it.
+4)ommands or prompts --- SAved prompts called on demand invoked by / in chat --same as above .claude/commands.
+5) Sub Agents -- Isolated agent own context seperate model, tools, config . .claude/agents/  
