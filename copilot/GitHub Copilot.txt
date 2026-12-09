@@ -1,0 +1,14 @@
+
+GitHub Copilot instructions are simple Markdown files that act as a standing briefing for the AI, eliminating the need to repeatedly explain your project’s rules.  By placing a file like .github/copilot-instructions.md in your repository, you provide persistent context that Copilot automatically loads for every chat message, inline completion, or agent task. 
+
+This approach transforms Copilot from a guessing engine into a context-aware pair programmer that adheres to your specific coding standards. Instead of manually restating preferences like "use PascalCase for components" or "prefer TypeScript strict mode," you define these once, ensuring consistent, high-quality code generation across your entire team or workspace.
+
+What they're all about
+They're all plain markdown files that tell an AI coding agent how to work in your project.  Typical content:
+
+Build / test / lint commands
+Code style and formatting rules
+Architecture notes ("this service talks to that via gRPC")
+Off-limits directories or files
+Conventions the agent can't guess (naming, patterns, etc.)
+Think of it as a "README for your AI" — the context a human contributor already knows but the agent doesn't. 
